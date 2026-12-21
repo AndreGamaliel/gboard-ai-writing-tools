@@ -1,18 +1,20 @@
-# Ketik Hook Standalone
+# Gboard AI Writing Tools (LSPosed)
 
-Standalone **LSPosed** module port of [Yasvara's `ketik-hook`](https://github.com/Yasvara/android_vendor_yasvara/tree/yasvara-17.0/ketik-hook) for stock Play Store-updated **Gboard** (`com.google.android.inputmethod.latin`) on any rooted Android 13+ ROM (e.g. HyperOS, OxygenOS, OneUI, AOSP) without needing Yasvara ROM or its system-level Ketik service.
+Standalone **LSPosed** module that enables **Gboard AI Writing Tools** — **proofreading (grammar & typo checking)**, **AI rewriting styles**, and **LLM-based grammar checking** — on stock Play Store-updated **Gboard** (`com.google.android.inputmethod.latin`) on any rooted Android 13+ ROM (HyperOS, OxygenOS, OneUI, AOSP, etc.), without needing a Pixel, AICore/Gemini Nano, or Yasvara ROM.
+
+Based on [Yasvara's `ketik-hook`](https://github.com/Yasvara/android_vendor_yasvara/tree/yasvara-17.0/ketik-hook), with built-in Managed Config injection so no external setup or ROM service is required.
 
 ## What It Does
 
-1. **All-in-one Managed Config injection:** Hooks `RestrictionsManager.getApplicationRestrictions()` inside Gboard to supply the required Writing Tools & grammar flags directly — no external DPC or ROM service needed:
+1. **Enables Gboard AI Writing Tools & LLM Grammar Check (zero setup):** Hooks `RestrictionsManager.getApplicationRestrictions()` inside Gboard to inject the required Managed Config flags automatically:
    * `writing_helper = true`
    * `writing_tools = true`
    * `enable_writing_tools_for_minors = true`
    * `enable_writing_tools_cooperative_mode = true`
    * `enable_llm_based_grammar_checker = true`
-2. **Server-side AI fallback (`ServerSideGenAi`):** Hooks Gboard's `ProofreadModelTag` handler getter so that on devices without AICore / On-Device / Hybrid GenAI, Gboard routes Writing Tools to its built-in `ServerSideGenAi` handler instead of `NONE`. (If On-Device or Hybrid GenAI is already active, it does not override it.)
-3. **Unlocks immutable flags:** Hooks Gboard's `FlagManager` flag-creation method so experimental flags compiled as immutable constants (like `enable_llm_based_grammar_checker`) become mutable via `MANAGED_CONFIG`.
-4. **Survives Play Store updates:** Uses a pure-Java DEX structural fingerprinter (`DexFingerprinter`) to locate obfuscated Gboard classes/methods at runtime and caches them per Gboard `versionCode` / APK timestamp. Fails closed per hook so Gboard does not crash if anchors change.
+2. **Cloud AI fallback (`ServerSideGenAi`):** Hooks Gboard's `ProofreadModelTag` handler getter so that on phones without On-Device (AICore / Gemini Nano) or Hybrid GenAI, Gboard falls back to its built-in `ServerSideGenAi` handler instead of disabling Writing Tools (`NONE`). (If On-Device or Hybrid GenAI is already active on your device, it leaves it untouched.)
+3. **Unlocks immutable flags:** Hooks Gboard's `FlagManager` flag-creation method so experimental flags compiled as immutable constants (such as `enable_llm_based_grammar_checker`) become mutable via `MANAGED_CONFIG`.
+4. **Survives Play Store updates:** Uses a pure-Java DEX structural fingerprinter (`DexFingerprinter`) to locate obfuscated Gboard classes and methods dynamically at runtime, caching results per Gboard `versionCode` / APK timestamp. Fails closed per hook so Gboard never crashes if an anchor changes in a future update.
 
 ## Requirements
 
@@ -24,10 +26,10 @@ Standalone **LSPosed** module port of [Yasvara's `ketik-hook`](https://github.co
 
 ## Option 1: Download Prebuilt APK
 
-1. Download **`KetikHookStandalone-signed.apk`** from the [Releases](https://github.com/AndreGamaliel/ketik-hook-standalone/releases) page.
+1. Download **`KetikHookStandalone-signed.apk`** from the [Releases](https://github.com/AndreGamaliel/gboard-ai-writing-tools/releases) page.
 2. Install the APK on your phone.
 3. Open **LSPosed Manager** → enable **Ketik Hook Standalone** → confirm **Gboard** (`com.google.android.inputmethod.latin`) is selected in scope.
-4. **Force-stop Gboard** (or reboot) and open any text field (set Gboard to English to test Writing Tools / Proofread).
+4. **Force-stop Gboard** (or reboot) and open any text field (set Gboard to English to use Proofread / Writing Tools).
 
 ### Verify via `adb logcat`
 ```bash
@@ -53,8 +55,8 @@ Install **JDK 17 or 21**, **Python 3**, and the Android SDK **`build-tools`** + 
 
 ### 2. Clone and build
 ```bash
-git clone https://github.com/AndreGamaliel/ketik-hook-standalone.git
-cd ketik-hook-standalone
+git clone https://github.com/AndreGamaliel/gboard-ai-writing-tools.git
+cd gboard-ai-writing-tools
 ./build.sh
 ```
 
