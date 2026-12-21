@@ -26,14 +26,14 @@ Based on [Yasvara's `ketik-hook`](https://github.com/Yasvara/android_vendor_yasv
 
 ## Option 1: Download Prebuilt APK
 
-1. Download **`KetikHookStandalone-signed.apk`** from the [Releases](https://github.com/AndreGamaliel/gboard-ai-writing-tools/releases) page.
+1. Download **`GboardAIWritingTools-signed.apk`** from the [Releases](https://github.com/AndreGamaliel/gboard-ai-writing-tools/releases) page.
 2. Install the APK on your phone.
-3. Open **LSPosed Manager** → enable **Ketik Hook Standalone** → confirm **Gboard** (`com.google.android.inputmethod.latin`) is selected in scope.
+3. Open **LSPosed Manager** → enable **Gboard AI Writing Tools** → confirm **Gboard** (`com.google.android.inputmethod.latin`) is selected in scope.
 4. **Force-stop Gboard** (or reboot) and open any text field (set Gboard to English to use Proofread / Writing Tools).
 
 ### Verify via `adb logcat`
 ```bash
-adb logcat -s YasvaraKetikHook
+adb logcat -s GboardAIWritingTools
 ```
 On a compatible Gboard build you should see `Hooked FlagManager`, `Hooked GenAi handler getter`, and `Resolved dynamic GenAi server handler`.
 
@@ -60,12 +60,15 @@ cd gboard-ai-writing-tools
 ./build.sh
 ```
 
-The signed APK is written to `./KetikHookStandalone-signed.apk`.
+The signed APK is written to `./GboardAIWritingTools-signed.apk`.
 
-*(Optional)* To sign with your own keystore instead of auto-generating `ketik-hook-release.jks`:
+*(Optional)* To sign with your own keystore instead of auto-generating `gboard-ai-writing-tools.jks`:
 ```bash
 KEYSTORE_PATH=/path/to/my.jks KEY_ALIAS=myalias KEY_PASS=mypass ./build.sh
 ```
+
+### GitHub Actions Auto-Build & Release
+Every push to `main` builds `GboardAIWritingTools-signed.apk` as a workflow artifact, and pushing a version tag (e.g. `git tag v1.2 && git push origin v1.2`) automatically builds and publishes the APK to GitHub Releases. You can optionally set `KEYSTORE_BASE64`, `KEY_ALIAS`, and `KEY_PASS` repository secrets for consistent release signing.
 
 ---
 

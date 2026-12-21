@@ -54,9 +54,9 @@ import java.util.Set;
  * and Gboard never crashes.
  */
 public final class KetikHookEntry implements IXposedHookLoadPackage {
-    private static final String TAG = "YasvaraKetikHook";
+    private static final String TAG = "GboardAIWritingTools";
     private static final String GBOARD_PKG = "com.google.android.inputmethod.latin";
-    private static final String CACHE_FILE = "yasvara_ketik_fp_v1.properties";
+    private static final String CACHE_FILE = "gboard_ai_wt_fp_v1.properties";
     private static final int CACHE_SCHEMA = 1;
 
     private static volatile Context sAppContext;

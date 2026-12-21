@@ -74,9 +74,10 @@ with zipfile.ZipFile(sys.argv[1], "a", compression=zipfile.ZIP_DEFLATED) as zf:
 "$BUILD_TOOLS/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 # 7. Generate local signing keystore if missing and sign APK
-KEYSTORE="${KEYSTORE_PATH:-$ROOT/ketik-hook-release.jks}"
-KEY_ALIAS="${KEY_ALIAS:-ketik-hook}"
-KEY_PASS="${KEY_PASS:-ketikhook}"
+KEYSTORE="${KEYSTORE_PATH:-$ROOT/gboard-ai-writing-tools.jks}"
+KEY_ALIAS="${KEY_ALIAS:-gboard-ai}"
+KEY_PASS="${KEY_PASS:-gboardai}"
+APK_OUT="${APK_OUT:-$ROOT/GboardAIWritingTools-signed.apk}"
 
 if [ ! -f "$KEYSTORE" ]; then
     "$JDK/bin/keytool" -genkeypair -v \
@@ -84,7 +85,7 @@ if [ ! -f "$KEYSTORE" ]; then
         -alias "$KEY_ALIAS" \
         -keyalg RSA -keysize 2048 -validity 10000 \
         -storepass "$KEY_PASS" -keypass "$KEY_PASS" \
-        -dname "CN=KetikHookStandalone, O=LocalBuild, C=US"
+        -dname "CN=GboardAIWritingTools, O=LocalBuild, C=US"
 fi
 
 "$BUILD_TOOLS/apksigner" sign \
@@ -95,8 +96,8 @@ fi
     --ks-key-alias "$KEY_ALIAS" \
     --ks-pass "pass:$KEY_PASS" \
     --key-pass "pass:$KEY_PASS" \
-    --out "$ROOT/KetikHookStandalone-signed.apk" \
+    --out "$APK_OUT" \
     "$OUT/aligned.apk"
 
-"$BUILD_TOOLS/apksigner" verify --verbose "$ROOT/KetikHookStandalone-signed.apk"
-echo "SUCCESS: $ROOT/KetikHookStandalone-signed.apk"
+"$BUILD_TOOLS/apksigner" verify --verbose "$APK_OUT"
+echo "SUCCESS: $APK_OUT"

@@ -4,9 +4,9 @@
      SPDX-License-Identifier: GPL-3.0-or-later
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.yasvara.ketik.hook.standalone"
-    android:versionCode="2"
-    android:versionName="1.1-standalone">
+    package="com.andregamaliel.gboardai"
+    android:versionCode="3"
+    android:versionName="1.2">
 
     <uses-sdk
         android:minSdkVersion="33"
@@ -14,13 +14,13 @@
 
     <application
         android:allowBackup="false"
-        android:label="Ketik Hook Standalone">
+        android:label="Gboard AI Writing Tools">
         <meta-data
             android:name="xposedmodule"
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
-            android:value="Standalone Gboard AI Writing Tools &amp; experimental flag bridge (includes managed-config injection for LSPosed)" />
+            android:value="Enables Gboard AI Writing Tools (proofread, grammar &amp; typo check, rewrite) and LLM grammar checker via managed-config injection and ServerSideGenAi fallback" />
         <meta-data
             android:name="xposedminversion"
             android:value="93" />
